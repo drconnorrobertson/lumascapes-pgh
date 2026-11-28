@@ -282,7 +282,17 @@ for (const [route, marker, section] of projectSelectionUpdates) {
   pages[route].body = pages[route].body.replace(marker, section + marker);
 }
 const projectSelectionRoutes = new Set(projectSelectionUpdates.map(([route]) => route));
+const walkthroughEntryPoints = [
+  ['index.html', 'Cost, installation, upgrades, and service.</h2>', '<p class="body-copy">Planning a new low-voltage system? Use the <a href="low-voltage-lighting-installation-pittsburgh.html#walkthrough-checklist">first walkthrough checklist</a> to note the routes to light, fixtures to keep, and places the installer will need to reach.</p>'],
+  ['step-lighting-pittsburgh.html', 'What a first conversation can cover</h3>', '<p>Bring a photo from the top and bottom of the steps, and mark where an existing fixture or paved crossing might affect placement. The <a href="low-voltage-lighting-installation-pittsburgh.html#walkthrough-checklist">installation walkthrough checklist</a> shows what else to note before a site visit.</p>'],
+];
+for (const [route, marker, paragraph] of walkthroughEntryPoints) {
+  if (!pages[route].body.includes(marker)) throw new Error('Missing walkthrough placement in ' + route);
+  pages[route].body = pages[route].body.replace(marker, marker + paragraph);
+}
+
 const lowVoltageUpdatedRoutes = new Set([
+  ...walkthroughEntryPoints.map(([route]) => route),
   'journal-low-voltage-systems.html',
   'professional-vs-diy-landscape-lighting-pittsburgh.html',
   'landscape-lighting-design-consultation-pittsburgh.html',
