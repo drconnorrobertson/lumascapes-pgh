@@ -261,7 +261,11 @@ const journalPlanningLinks = {
   "journal-installation-planning-final-aiming-and-adjustments.html": `<p>After final aiming, record the settings and note any fixture that may need another check after plants grow in. Use the <a href="lighting-system-ownership-handover.html">lighting system handover guide</a> to keep that information with the equipment and controls record.</p>`,
 };
 for (const [route, paragraph] of Object.entries(journalPlanningLinks)) {
-  pages[route].body = pages[route].body.replace("<h3>Plan installation, cost, and future service</h3>", paragraph + "<h3>Plan installation, cost, and future service</h3>");
+  const marker = route === "journal-cost-and-project-scope-what-affects-landscape-lighting-cost.html"
+    ? "<h3>Use an uncertainty list rather than an assumed allowance</h3>"
+    : "<h3>Plan installation, cost, and future service</h3>";
+  if (!pages[route].body.includes(marker)) throw new Error("Missing journal planning section in " + route);
+  pages[route].body = pages[route].body.replace(marker, paragraph + marker);
 }
 
 for (const [name,data] of Object.entries(pages)) fs.writeFileSync(path.join(root,name),page({...data,slug:name}));
