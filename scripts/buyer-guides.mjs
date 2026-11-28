@@ -47,7 +47,132 @@ export const buyerGuides = [
 ['Discuss scope and timing','Provide your location and preferred timing so availability can be confirmed. Explain your budget range if established and ask how a first phase would fit within it. Ask which parts of a proposal include installation, control setup, nighttime adjustments, and follow-up. No installation date or consultation price is promised by this guide.'],
 ['Agree on the next decision','Before proceeding, ask what information is still needed, how the proposed design will be presented, and what the written estimate will cover. Keep optional additions separate so you can make a clear decision. Use the contact page to call or prepare a text message with your project details.']],faqs:[
 ['Do I need to know which fixtures I want?','No. Describe the areas you want to improve and the nighttime effect you prefer. Fixture selection can follow the design discussion.'],
-['Can I request a conversation about existing lighting?','Yes. Describe whether you want diagnosis, a design refresh, or an expansion, and share any available equipment information.']]}
+['Can I request a conversation about existing lighting?','Yes. Describe whether you want diagnosis, a design refresh, or an expansion, and share any available equipment information.']]},
+{
+  "slug": "landscape-lighting-before-driveway-replacement-pittsburgh.html",
+  "title": "Plan landscape lighting before replacing a driveway | Lumascapes Pittsburgh",
+  "heading": "Plan landscape lighting before replacing a driveway",
+  "description": "Coordinate lighting locations, access and restoration before the driveway scope is final.",
+  "service": "low-voltage-lighting-installation-pittsburgh.html",
+  "image": "driveway.jpg",
+  "intro": "Coordinate lighting locations, access and restoration before the driveway scope is final.",
+  "sections": [
+    [
+      "Worked example",
+      "A homeowner is replacing a driveway and wants lights on both sides. Mark the intended fixture locations and any routes that would cross hardscape before either contractor commits to a layout."
+    ],
+    [
+      "Plan the next decision",
+      "Ask the paving and lighting contractors to confirm which work must happen first, who will mark the route and which surfaces each scope restores."
+    ]
+  ],
+  "faqs": [
+    [
+      "What if the driveway project happens first?",
+      "Share the planned layout with both contractors before work starts and ask which lighting options will remain accessible after paving."
+    ]
+  ]
+},
+{
+  "slug": "landscape-lighting-shared-driveway-arrival-pittsburgh.html",
+  "title": "Plan lighting for an arrival route beside a shared driveway | Lumascapes Pittsburgh",
+  "heading": "Plan lighting for an arrival route beside a shared driveway",
+  "description": "Review the approach from both homes and identify where light could make directions or boundaries harder to see.",
+  "service": "pathway-lighting-pittsburgh.html",
+  "image": "driveway-lighting.jpg",
+  "intro": "Review the approach from both homes and identify where light could make directions or boundaries harder to see.",
+  "sections": [
+    [
+      "Worked example",
+      "Two homes share the first section of a driveway and have separate entries. Walk from the street to both turns after dark. Note where guests need a readable house number and where a fixture could shine into a vehicle or neighboring window."
+    ],
+    [
+      "Plan the next decision",
+      "Mark the expected route and the viewpoints that need review. Ask the designer to confirm which changes are on your property and show the proposed aiming from the street and each approach."
+    ]
+  ],
+  "faqs": [
+    [
+      "Can one brighter fixture solve the problem?",
+      "Ask for an aiming demonstration at the confusing turn. The useful test is whether a visitor can follow the route without a bright source in their line of sight."
+    ]
+  ]
+},
+{
+  "slug": "landscape-lighting-stair-approach-walkthrough-pittsburgh.html",
+  "title": "Check landscape lighting at the top and bottom of a garden stair | Lumascapes Pittsburgh",
+  "heading": "Check landscape lighting at the top and bottom of a garden stair",
+  "description": "Test how clearly a visitor can see the start, end and direction change of a stair from both approaches.",
+  "service": "pathway-lighting-pittsburgh.html",
+  "image": "garden-stone-steps.jpg",
+  "intro": "Test how clearly a visitor can see the start, end and direction change of a stair from both approaches.",
+  "sections": [
+    [
+      "Worked example",
+      "A stone stair is visible from below, but the first downward step is hard to distinguish from the terrace. View the stairs from both landings after dark before deciding where the installer should test light."
+    ],
+    [
+      "Plan the next decision",
+      "Take a photo from each normal approach and note the edge or change in direction that disappears. Have the installer demonstrate proposed aiming and verify that the fixture itself does not dominate the view."
+    ]
+  ],
+  "faqs": [
+    [
+      "What if there are several short stair runs?",
+      "Label them separately in photos and test each approach. A useful placement at one stair may not solve a dark edge at another."
+    ]
+  ]
+},
+{
+  "slug": "landscape-lighting-porch-camera-reflections-pittsburgh.html",
+  "title": "Check porch camera glare before approving outdoor light placement | Lumascapes Pittsburgh",
+  "heading": "Check porch camera glare before approving outdoor light placement",
+  "description": "Compare the view from the front door with the view recorded by the entry camera.",
+  "service": "architectural-lighting-pittsburgh.html",
+  "image": "front-porch.jpg",
+  "intro": "Compare the view from the front door with the view recorded by the entry camera.",
+  "sections": [
+    [
+      "Worked example",
+      "A light improves the address marker but reflects off the glass beside a doorbell camera. Save the image before and after temporary aiming and see whether a visitor’s face and the path remain visible."
+    ],
+    [
+      "Plan the next decision",
+      "Ask the designer to test the beam from the guest approach and from the camera view. Document glare or reflections before permanent installation so several aiming choices can be compared."
+    ]
+  ],
+  "faqs": [
+    [
+      "Should I move the light or the camera first?",
+      "Check whether a small aiming or shielding change solves the problem. If several fixtures contribute, ask the designer to test one change at a time."
+    ]
+  ]
+},
+{
+  "slug": "landscape-lighting-contractor-punch-list-pittsburgh.html",
+  "title": "Create a nighttime punch list for a landscape lighting installation | Lumascapes Pittsburgh",
+  "heading": "Create a nighttime punch list for a landscape lighting installation",
+  "description": "Record what still needs adjustment before completing the installation walkthrough.",
+  "service": "low-voltage-lighting-installation-pittsburgh.html",
+  "image": "stone-entry.jpg",
+  "intro": "Record what still needs adjustment before completing the installation walkthrough.",
+  "sections": [
+    [
+      "Worked example",
+      "A project has three changes to review: a dark turn, one beam visible from a seat, and a timer running later than intended. Describe the location, viewing position and expected result for each item."
+    ],
+    [
+      "Plan the next decision",
+      "Assign each item to a responsible person and agree on how it will be checked. Walk the same route again after the corrections and record any settings the owner will need to maintain."
+    ]
+  ],
+  "faqs": [
+    [
+      "What should I keep after the final walk?",
+      "Keep the marked fixture plan, control settings and notes on any items deferred for a later phase."
+    ]
+  ]
+}
 ];
 
 export const serviceForCategory = slug => ({
