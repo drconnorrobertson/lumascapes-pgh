@@ -252,8 +252,11 @@ for (const g of scopeAndSlopeGuides) {
  target.description=g.description;
 }
 
+const installationRoute = 'low-voltage-lighting-installation-pittsburgh.html';
+pages[installationRoute].description = 'Plan low-voltage landscape lighting in Pittsburgh. Use the site walkthrough checklist to discuss fixtures, controls, and access with Lumascapes.';
+
 for (const [name,data] of Object.entries(pages)) fs.writeFileSync(path.join(root,name),page({...data,slug:name}));
-fs.writeFileSync(path.join(root,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Object.keys(pages).map(name=>`<url><loc>${baseUrl}${name==='index.html'?'':name}</loc>${scopeReviewedRoutes.has(name)?'<lastmod>2026-11-22</lastmod>':name===phasedProject.route?'<lastmod>2026-11-21</lastmod>':(name===pathLightService.route||name===scheduleReview.route||name===existingSystemEnquiry.route||name===unevenBrightnessEnquiry.route||name===stormObservationEnquiry.route||name===olderSystemEnquiry.route||name===changedViewEnquiry.route||name===seasonalReview.route||name===cleaningEnquiry.route)?'<lastmod>2026-10-30</lastmod>':(name===consultationPhotos.route||name===colorOutput.route||name===illuminanceGuide.route)?'<lastmod>2026-10-26</lastmod>':(name==='lighting-system-ownership-handover.html'||name===walkthrough.route)?'<lastmod>2026-10-25</lastmod>':''}</url>`).join('')}</urlset>`);
+fs.writeFileSync(path.join(root,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Object.keys(pages).map(name=>`<url><loc>${baseUrl}${name==='index.html'?'':name}</loc>${name===installationRoute?'<lastmod>2026-11-28</lastmod>':scopeReviewedRoutes.has(name)?'<lastmod>2026-11-22</lastmod>':name===phasedProject.route?'<lastmod>2026-11-21</lastmod>':(name===pathLightService.route||name===scheduleReview.route||name===existingSystemEnquiry.route||name===unevenBrightnessEnquiry.route||name===stormObservationEnquiry.route||name===olderSystemEnquiry.route||name===changedViewEnquiry.route||name===seasonalReview.route||name===cleaningEnquiry.route)?'<lastmod>2026-10-30</lastmod>':(name===consultationPhotos.route||name===colorOutput.route||name===illuminanceGuide.route)?'<lastmod>2026-10-26</lastmod>':(name==='lighting-system-ownership-handover.html'||name===walkthrough.route)?'<lastmod>2026-10-25</lastmod>':''}</url>`).join('')}</urlset>`);
 fs.writeFileSync(path.join(root,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${baseUrl}sitemap.xml\n`);
 
 
