@@ -115,6 +115,15 @@ for(const g of buyerGuides) {
 }
 for(const slug of ['index.html','services.html','journal.html','pittsburgh-landscape-lighting-guide.html']) pages[slug].body=pages[slug].body.replace(cta,planningSection+cta);
 
+const nightWalkGuide = `<section aria-labelledby="night-walk">
+<h2 id="night-walk">Plan fixture placement with a nighttime walk</h2>
+<p>Start at the street and walk to the front door, garage, and patio. Note dark steps, changes in grade, reflections in windows, and places where light could shine toward a driver or neighbor.</p>
+<ul><li><strong>Walkways and steps.</strong> Place light where guests need to see tread edges and direction changes. Check the view from both ends of each path.</li><li><strong>Stone and brick.</strong> Try a temporary light at two distances from the wall. A close position emphasizes texture and a farther position lights a wider area.</li><li><strong>Old fixtures.</strong> Photograph the transformer and note which fixtures still work. That helps distinguish a layout update from a wiring or equipment repair.</li></ul>
+<p>See <a href="low-voltage-lighting-installation-pittsburgh.html">low-voltage installation in Pittsburgh</a> and <a href="architectural-lighting-pittsburgh.html">architectural lighting options</a>.</p>
+</section>`;
+const lightingGuide = pages['pittsburgh-landscape-lighting-guide.html'];
+lightingGuide.body = lightingGuide.body.replace('</article>', nightWalkGuide + '</article>');
+
 const handover = JSON.parse(fs.readFileSync(path.join(root,'scripts/ownership-handover.json'),'utf8'));
 pages['lighting-system-ownership-handover.html']=handover;
 pages['journal.html'].body += '<section class="container content-section"><h2>Lighting system ownership</h2><p><a href="lighting-system-ownership-handover.html">Prepare a lighting-system ownership handover</a></p></section>';
