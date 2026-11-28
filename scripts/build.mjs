@@ -282,9 +282,14 @@ for (const [route, marker, section] of projectSelectionUpdates) {
   pages[route].body = pages[route].body.replace(marker, section + marker);
 }
 const projectSelectionRoutes = new Set(projectSelectionUpdates.map(([route]) => route));
+const lowVoltageUpdatedRoutes = new Set([
+  'journal-low-voltage-systems.html',
+  'professional-vs-diy-landscape-lighting-pittsburgh.html',
+  'landscape-lighting-design-consultation-pittsburgh.html',
+]);
 
 for (const [name,data] of Object.entries(pages)) fs.writeFileSync(path.join(root,name),page({...data,slug:name}));
-fs.writeFileSync(path.join(root,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Object.keys(pages).map(name=>`<url><loc>${baseUrl}${name==='index.html'?'':name}</loc>${(name===installationRoute || Object.hasOwn(journalPlanningLinks,name) || projectSelectionRoutes.has(name) || name==="journal-cost-and-project-scope-comparing-lighting-estimates.html")?'<lastmod>2026-11-28</lastmod>':scopeReviewedRoutes.has(name)?'<lastmod>2026-11-22</lastmod>':name===phasedProject.route?'<lastmod>2026-11-21</lastmod>':(name===pathLightService.route||name===scheduleReview.route||name===existingSystemEnquiry.route||name===unevenBrightnessEnquiry.route||name===stormObservationEnquiry.route||name===olderSystemEnquiry.route||name===changedViewEnquiry.route||name===seasonalReview.route||name===cleaningEnquiry.route)?'<lastmod>2026-10-30</lastmod>':(name===consultationPhotos.route||name===colorOutput.route||name===illuminanceGuide.route)?'<lastmod>2026-10-26</lastmod>':(name==='lighting-system-ownership-handover.html'||name===walkthrough.route)?'<lastmod>2026-10-25</lastmod>':''}</url>`).join('')}</urlset>`);
+fs.writeFileSync(path.join(root,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Object.keys(pages).map(name=>`<url><loc>${baseUrl}${name==='index.html'?'':name}</loc>${(name===installationRoute || Object.hasOwn(journalPlanningLinks,name) || projectSelectionRoutes.has(name) || lowVoltageUpdatedRoutes.has(name) || name==="journal-cost-and-project-scope-comparing-lighting-estimates.html")?'<lastmod>2026-11-28</lastmod>':scopeReviewedRoutes.has(name)?'<lastmod>2026-11-22</lastmod>':name===phasedProject.route?'<lastmod>2026-11-21</lastmod>':(name===pathLightService.route||name===scheduleReview.route||name===existingSystemEnquiry.route||name===unevenBrightnessEnquiry.route||name===stormObservationEnquiry.route||name===olderSystemEnquiry.route||name===changedViewEnquiry.route||name===seasonalReview.route||name===cleaningEnquiry.route)?'<lastmod>2026-10-30</lastmod>':(name===consultationPhotos.route||name===colorOutput.route||name===illuminanceGuide.route)?'<lastmod>2026-10-26</lastmod>':(name==='lighting-system-ownership-handover.html'||name===walkthrough.route)?'<lastmod>2026-10-25</lastmod>':''}</url>`).join('')}</urlset>`);
 fs.writeFileSync(path.join(root,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${baseUrl}sitemap.xml\n`);
 
 
