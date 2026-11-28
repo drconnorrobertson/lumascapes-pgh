@@ -117,6 +117,7 @@ for(const slug of ['index.html','services.html','journal.html','pittsburgh-lands
 
 const nightWalkGuide = `<section aria-labelledby="night-walk">
 <h2 id="night-walk">Plan fixture placement with a nighttime walk</h2>
+<p>If the route turns at a landing or crosses two flights of masonry steps, use the <a href="step-lighting-pittsburgh.html#step-lighting-walkthrough">worked stepped-entry example</a> to decide which views to photograph before meeting your installer.</p>
 <p>Start at the street and walk to the front door, garage, and patio. Note dark steps, changes in grade, reflections in windows, and places where light could shine toward a driver or neighbor.</p>
 <ul><li><strong>Walkways and steps.</strong> Place light where guests need to see tread edges and direction changes. Check the view from both ends of each path.</li><li><strong>Stone and brick.</strong> Try a temporary light at two distances from the wall. A close position emphasizes texture and a farther position lights a wider area.</li><li><strong>Old fixtures.</strong> Photograph the transformer and note which fixtures still work. That helps distinguish a layout update from a wiring or equipment repair.</li></ul>
 <p>See <a href="low-voltage-lighting-installation-pittsburgh.html">low-voltage installation in Pittsburgh</a> and <a href="architectural-lighting-pittsburgh.html">architectural lighting options</a>.</p>
@@ -289,11 +290,11 @@ for (const [route, marker, section] of projectSelectionUpdates) {
 const projectSelectionRoutes = new Set(projectSelectionUpdates.map(([route]) => route));
 const walkthroughEntryPoints = [
   ['index.html', 'Cost, installation, upgrades, and service.</h2>', '<p class="body-copy">Planning a new low-voltage system? Use the <a href="low-voltage-lighting-installation-pittsburgh.html#walkthrough-checklist">first walkthrough checklist</a> to note the routes to light, fixtures to keep, and places the installer will need to reach.</p>'],
-  ['step-lighting-pittsburgh.html', 'What a first conversation can cover</h3>', '<p>Bring a photo from the top and bottom of the steps, and mark where an existing fixture or paved crossing might affect placement. The <a href="low-voltage-lighting-installation-pittsburgh.html#walkthrough-checklist">installation walkthrough checklist</a> shows what else to note before a site visit.</p>'],
+  ['step-lighting-pittsburgh.html', '<h3>What a first conversation can cover</h3>', `<h3 id="step-lighting-walkthrough">Walk the route before choosing fixtures</h3><p>For a front walk that turns at a landing and continues up a second flight, photograph the approach from the sidewalk and the descent from the front door after dusk. Mark the landing edge, the turn, and any tread that disappears into shadow when the porch light is on. Bring both views to the walkthrough so the installer can evaluate the full route and check for glare from either direction.</p><p>For existing masonry, point out where the sidewall or adjacent planting bed is accessible and which finished surfaces you want to preserve. Pair those photos with the <a href="low-voltage-lighting-installation-pittsburgh.html#walkthrough-checklist">low-voltage lighting walkthrough checklist</a> before comparing proposals.</p>`, 'before'],
 ];
-for (const [route, marker, paragraph] of walkthroughEntryPoints) {
+for (const [route, marker, content, placement] of walkthroughEntryPoints) {
   if (!pages[route].body.includes(marker)) throw new Error('Missing walkthrough placement in ' + route);
-  pages[route].body = pages[route].body.replace(marker, marker + paragraph);
+  pages[route].body = pages[route].body.replace(marker, placement === 'before' ? content + marker : marker + content);
 }
 
 const lowVoltageUpdatedRoutes = new Set([
