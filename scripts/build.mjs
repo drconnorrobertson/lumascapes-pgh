@@ -304,8 +304,46 @@ const lowVoltageUpdatedRoutes = new Set([
   'landscape-lighting-design-consultation-pittsburgh.html',
 ]);
 
+const snowClearanceRoute = 'driveway-lighting-snow-plow-clearance.html';
+const snowClearanceTitle = 'Driveway Lighting That Leaves Room for Snow Removal';
+const snowClearanceDescription = 'Plan driveway lights around plow turns, snow piles and the walk to the door. Use this site checklist for a Pittsburgh-area lighting project.';
+pages[snowClearanceRoute] = {
+  title: snowClearanceTitle + ' | Lumascapes',
+  description: snowClearanceDescription,
+  active: 'Journal',
+  image: 'assets/images/driveway-lighting.jpg',
+  body: pageHero('Driveway lighting / Pittsburgh', snowClearanceTitle, snowClearanceDescription, 'driveway-lighting.jpg') + `
+<section class="container content-section">
+  <article class="rich-copy">
+    <h2>Mark where the snow goes before placing the lights</h2>
+    <p>Walk the driveway with the person who clears it. On a daylight photo, mark the usual blade or blower path, where vehicles reverse, and where snow piles collect. Include the apron at the street and the inside of any turn. Then walk the route from a parked car to the door after dark. These are separate maps. The lighting plan needs a workable place for both.</p>
+    <h2>Choose fixtures for each part of the driveway</h2>
+    <ul>
+      <li><strong>At the apron.</strong> Check where the blade enters and where the street plow leaves a bank. If neither edge offers reliable clearance, look for a building, tree or other suitable mounting point that can light the arrival area from outside the work path.</li>
+      <li><strong>At a turn or turnaround.</strong> Mark where cars and snow equipment swing wide. A fixture in the bed beside the pavement may still be exposed to a reversing vehicle or a blade extending past the pavement edge.</li>
+      <li><strong>Near the stairs or front walk.</strong> Aim the light at the walking surface and the change in level. Where a nearby path light would sit under a pile, ask whether a raised, sheltered position or a suitable wall mount can cover the same spot.</li>
+    </ul>
+    <h2>Compare low fixtures with higher mounting points</h2>
+    <p>A low fixture can give a useful pool of light where the driveway opens onto a walk. It needs a place that stays outside the clearing and pile areas. A higher fixture can keep the housing away from snow equipment, but check its beam from the driver’s seat, the sidewalk and neighboring windows. Evaluate access for future aiming and maintenance before choosing the mount.</p>
+    <h2>Worked layout for a narrow drive</h2>
+    <p>Suppose a drive climbs to a garage with a garden bed on the right and a walk on the left. Snow is usually pushed into the right-hand bed. Keep the low fixtures clear of both the blade path and that pile. Test lighting the driveway from a suitable higher position near the garage and use a sheltered fixture for the first step on the left. Check the result from a car approaching uphill and again when walking down toward the street.</p>
+    <h2>Bring this information to the walkthrough</h2>
+    <ol>
+      <li>Photograph the driveway from the street and from the garage. Mark the position of parked cars and any narrow turn.</li>
+      <li>Label each area as cleared pavement, equipment clearance, snow storage or pedestrian route. Review the markings with whoever clears the property.</li>
+      <li>Identify existing lights that disappear under snow or were repeatedly hit. Take a photo from a safe position before asking for a service review.</li>
+      <li>Ask where fixtures will sit, which surfaces they will illuminate and how the layout will be tested after dark.</li>
+    </ol>
+    <p>For the broader approach, see <a href="driveway-lighting-pittsburgh.html">Pittsburgh driveway and arrival lighting</a> and the <a href="journal-seasonal-outdoor-lighting-lighting-after-snow.html">guide to checking lighting after snowfall</a>. <a href="contact.html">Talk with Lumascapes about your driveway layout</a>.</p>
+  </article>
+</section>`,
+};
+for (const sourceRoute of ['driveway-lighting-pittsburgh.html', 'journal-seasonal-outdoor-lighting-lighting-after-snow.html']) {
+  pages[sourceRoute].body += '<section class="container content-section"><p>Planning new fixture locations? <a href="' + snowClearanceRoute + '">Lay out driveway lights around plow turns and snow piles</a>.</p></section>';
+}
+
 for (const [name,data] of Object.entries(pages)) fs.writeFileSync(path.join(root,name),page({...data,slug:name}));
-fs.writeFileSync(path.join(root,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Object.keys(pages).map(name=>`<url><loc>${baseUrl}${name==='index.html'?'':name}</loc>${(name===installationRoute || Object.hasOwn(journalPlanningLinks,name) || projectSelectionRoutes.has(name) || lowVoltageUpdatedRoutes.has(name) || name==="journal-cost-and-project-scope-comparing-lighting-estimates.html")?'<lastmod>2026-11-28</lastmod>':scopeReviewedRoutes.has(name)?'<lastmod>2026-11-22</lastmod>':name===phasedProject.route?'<lastmod>2026-11-21</lastmod>':(name===pathLightService.route||name===scheduleReview.route||name===existingSystemEnquiry.route||name===unevenBrightnessEnquiry.route||name===stormObservationEnquiry.route||name===olderSystemEnquiry.route||name===changedViewEnquiry.route||name===seasonalReview.route||name===cleaningEnquiry.route)?'<lastmod>2026-10-30</lastmod>':(name===consultationPhotos.route||name===colorOutput.route||name===illuminanceGuide.route)?'<lastmod>2026-10-26</lastmod>':(name==='lighting-system-ownership-handover.html'||name===walkthrough.route)?'<lastmod>2026-10-25</lastmod>':''}</url>`).join('')}</urlset>`);
+fs.writeFileSync(path.join(root,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Object.keys(pages).map(name=>`<url><loc>${baseUrl}${name==='index.html'?'':name}</loc>${name===snowClearanceRoute?'<lastmod>2026-11-29</lastmod>':(name===installationRoute || Object.hasOwn(journalPlanningLinks,name) || projectSelectionRoutes.has(name) || lowVoltageUpdatedRoutes.has(name) || name==="journal-cost-and-project-scope-comparing-lighting-estimates.html")?'<lastmod>2026-11-28</lastmod>':scopeReviewedRoutes.has(name)?'<lastmod>2026-11-22</lastmod>':name===phasedProject.route?'<lastmod>2026-11-21</lastmod>':(name===pathLightService.route||name===scheduleReview.route||name===existingSystemEnquiry.route||name===unevenBrightnessEnquiry.route||name===stormObservationEnquiry.route||name===olderSystemEnquiry.route||name===changedViewEnquiry.route||name===seasonalReview.route||name===cleaningEnquiry.route)?'<lastmod>2026-10-30</lastmod>':(name===consultationPhotos.route||name===colorOutput.route||name===illuminanceGuide.route)?'<lastmod>2026-10-26</lastmod>':(name==='lighting-system-ownership-handover.html'||name===walkthrough.route)?'<lastmod>2026-10-25</lastmod>':''}</url>`).join('')}</urlset>`);
 fs.writeFileSync(path.join(root,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${baseUrl}sitemap.xml\n`);
 
 
